@@ -1,0 +1,9 @@
+{
+  "name": "ecomail-kampane-tools",
+  "private": true,
+  "description": "Místní nástroje pro přípravu e-mailů do Ecomailu (MJML)",
+  "license": "MIT",
+  "dependencies": {
+    "mjml": "^5.4.1"
+  }
+}

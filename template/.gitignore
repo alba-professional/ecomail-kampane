@@ -1,0 +1,7 @@
+# mezivýsledky a kopie k nahrání
+nahrat/
+pracovni/
+_k_vyrazeni/
+# tajemství sem nepatří vůbec; kdyby náhodou
+.env
+*.key

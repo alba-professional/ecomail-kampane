@@ -1,0 +1,135 @@
+<mjml lang="cs">
+  <mj-head>
+    <mj-title>Vzorový e-mail</mj-title>
+    <mj-preview>Krátká věta, která se ukáže v přehledu pošty vedle předmětu.</mj-preview>
+    <!-- Pravidla pro Ecomail (reference/sablona.md): sekce jen svislé odsazení, sloupce žádné, boční odsazení nesou prvky; vždy čtyři hodnoty v px, nikdy padding="0". Barva značky: #1D4F7C (nahraď svou při zakládání projektu). -->
+    <mj-attributes>
+      <mj-all font-family="Arial, Helvetica, sans-serif" />
+      <mj-text font-size="16px" line-height="25px" color="#2B2A29" padding="0px 0px 14px 0px" />
+      <mj-section padding="0px 0px 0px 0px" background-color="#FFFFFF" />
+      <mj-image padding="0px 0px 0px 0px" />
+      <mj-divider border-width="1px" border-color="#DADCDD" padding="0px 0px 0px 0px" />
+      <mj-button background-color="#1D4F7C" color="#FFFFFF" font-size="16px" font-weight="bold" border-radius="4px" inner-padding="14px 30px 14px 30px" padding="6px 0px 0px 0px" align="left" />
+      <mj-class name="stitek" font-size="12px" line-height="16px" font-weight="bold" letter-spacing="2px" color="#1D4F7C" padding="0px 0px 8px 0px" />
+      <mj-class name="nadpis" font-size="24px" line-height="30px" font-weight="bold" color="#2B2A29" padding="0px 0px 10px 0px" />
+      <mj-class name="produkt-nazev" font-size="17px" line-height="23px" font-weight="bold" color="#2B2A29" padding="14px 0px 4px 0px" />
+      <mj-class name="maly" font-size="14px" line-height="21px" color="#5B5B5B" padding="0px 0px 8px 0px" />
+      <mj-class name="odkaz" font-size="14px" line-height="21px" font-weight="bold" color="#1D4F7C" padding="0px 0px 0px 0px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#EBECEC" width="600px">
+
+    <!-- HORNÍ ŘÁDEK -->
+    <mj-section background-color="#EBECEC" padding="14px 0px 10px 0px">
+      <mj-column>
+        <mj-text font-size="12px" line-height="16px" color="#5B5B5B" align="center" padding="0px 32px 0px 32px"><a href="*|WEBVERSION|*" style="color:#5B5B5B;">Zobrazit e-mail v prohlížeči</a></mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- HLAVIČKA -->
+    <mj-section padding="22px 0px 18px 0px">
+      <mj-column>
+        <mj-image padding="0px 32px 0px 32px" src="obrazky/logo.png" alt="Název firmy" width="84px" align="center" href="https://www.example.cz" />
+        <mj-text font-size="11px" line-height="16px" letter-spacing="2px" color="#5B5B5B" align="center" padding="10px 32px 0px 32px">CLAIM ZNAČKY</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- ÚVOD -->
+    <mj-section background-color="#1D4F7C" padding="36px 0px 20px 0px">
+      <mj-column>
+        <mj-text padding="0px 40px 8px 40px" mj-class="stitek" color="#FFFFFF" align="center">ŠTÍTEK TÉMATU</mj-text>
+        <mj-text color="#FFFFFF" font-size="32px" line-height="38px" font-weight="bold" align="center" padding="0px 40px 12px 40px">Hlavní titulek e-mailu</mj-text>
+        <mj-text color="#FFFFFF" font-size="16px" line-height="25px" align="center" padding="0px 40px 18px 40px">Jedna až dvě věty, které řeknou, proč má čtenář pokračovat.</mj-text>
+        <mj-button align="center" background-color="#FFFFFF" color="#1D4F7C" href="https://www.example.cz" padding="0px 40px 0px 40px">Hlavní tlačítko</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#1D4F7C" padding="0px 0px 0px 0px">
+      <mj-column>
+        <mj-image padding="0px 0px 0px 0px" src="obrazky/hero.jpg" alt="Úvodní fotografie" width="600px" href="https://www.example.cz" />
+      </mj-column>
+    </mj-section>
+
+    <!-- ČLÁNEK -->
+    <mj-section padding="36px 0px 30px 0px">
+      <mj-column>
+        <mj-text padding="0px 40px 10px 40px" mj-class="nadpis">*|IF:VOKATIV|*Dobrý den, *|VOKATIV|*,*|ELSE:|*Dobrý den,*|END:IF|*</mj-text>
+        <mj-text padding="0px 40px 14px 40px">toto je vzorový e-mail. Ukazuje bloky, ze kterých skládáme newslettery: úvod s fotografií, článek, produkty vedle sebe, jeden zvýrazněný produkt a kontakt.</mj-text>
+        <mj-text padding="0px 40px 0px 40px">Texty jsou zástupné. Skutečný obsah, produkty a odkazy doplníme podle zadání.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- NADPIS SEKCE -->
+    <mj-section padding="0px 0px 0px 0px">
+      <mj-column>
+        <mj-divider padding="0px 40px 0px 40px" />
+        <mj-text mj-class="stitek" padding="30px 40px 8px 40px">ŠTÍTEK SEKCE</mj-text>
+        <mj-text mj-class="nadpis" padding="0px 40px 20px 40px">Nadpis sekce</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- DVA PRODUKTY VEDLE SEBE -->
+    <mj-section padding="0px 0px 0px 0px">
+      <mj-column>
+        <mj-image padding="0px 12px 0px 40px" src="obrazky/produkt_1.jpg" alt="Název produktu 1" width="248px" href="https://www.example.cz" />
+        <mj-text padding="14px 12px 4px 40px" mj-class="produkt-nazev">Název produktu 1</mj-text>
+        <mj-text padding="0px 12px 8px 40px" mj-class="maly">Krátký popis ve dvou řádcích.</mj-text>
+        <mj-text padding="0px 12px 30px 40px" mj-class="odkaz"><a href="https://www.example.cz" style="color:#1D4F7C;text-decoration:none;">Zobrazit produkt &rarr;</a></mj-text>
+      </mj-column>
+      <mj-column>
+        <mj-image padding="0px 40px 0px 12px" src="obrazky/produkt_2.jpg" alt="Název produktu 2" width="248px" href="https://www.example.cz" />
+        <mj-text padding="14px 40px 4px 12px" mj-class="produkt-nazev">Název produktu 2</mj-text>
+        <mj-text padding="0px 40px 8px 12px" mj-class="maly">Krátký popis ve dvou řádcích.</mj-text>
+        <mj-text padding="0px 40px 30px 12px" mj-class="odkaz"><a href="https://www.example.cz" style="color:#1D4F7C;text-decoration:none;">Zobrazit produkt &rarr;</a></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="0px 0px 6px 0px">
+      <mj-column>
+        <mj-image padding="0px 12px 0px 40px" src="obrazky/produkt_3.jpg" alt="Název produktu 3" width="248px" href="https://www.example.cz" />
+        <mj-text padding="14px 12px 4px 40px" mj-class="produkt-nazev">Název produktu 3</mj-text>
+        <mj-text padding="0px 12px 8px 40px" mj-class="maly">Krátký popis ve dvou řádcích.</mj-text>
+        <mj-text padding="0px 12px 30px 40px" mj-class="odkaz"><a href="https://www.example.cz" style="color:#1D4F7C;text-decoration:none;">Zobrazit produkt &rarr;</a></mj-text>
+      </mj-column>
+      <mj-column>
+        <mj-image padding="0px 40px 0px 12px" src="obrazky/produkt_4.jpg" alt="Název produktu 4" width="248px" href="https://www.example.cz" />
+        <mj-text padding="14px 40px 4px 12px" mj-class="produkt-nazev">Název produktu 4</mj-text>
+        <mj-text padding="0px 40px 8px 12px" mj-class="maly">Krátký popis ve dvou řádcích.</mj-text>
+        <mj-text padding="0px 40px 30px 12px" mj-class="odkaz"><a href="https://www.example.cz" style="color:#1D4F7C;text-decoration:none;">Zobrazit produkt &rarr;</a></mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- ZVÝRAZNĚNÝ PRODUKT -->
+    <mj-section padding="0px 0px 36px 0px">
+      <mj-column>
+        <mj-divider padding="0px 40px 0px 40px" />
+        <mj-text mj-class="stitek" padding="30px 40px 8px 40px">HLAVNÍ TÉMA</mj-text>
+        <mj-text mj-class="nadpis" padding="0px 40px 18px 40px">Nadpis hlavního tématu</mj-text>
+        <mj-image padding="0px 40px 0px 40px" src="obrazky/tema.jpg" alt="Fotografie hlavního tématu" width="520px" href="https://www.example.cz" />
+        <mj-text padding="18px 40px 12px 40px">Blok pro jedno hlavní téma: velká fotografie, krátký text a tlačítko. Hodí se pro novinku, akci nebo katalog.</mj-text>
+        <mj-button padding="6px 40px 0px 40px" href="https://www.example.cz">Zjistit více</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <!-- KONTAKT -->
+    <mj-section background-color="#F3F4F5" padding="32px 0px 32px 0px">
+      <mj-column>
+        <mj-text padding="0px 40px 10px 40px" mj-class="nadpis" align="center" font-size="21px" line-height="28px">Potřebujete poradit s výběrem?</mj-text>
+        <mj-text align="center" padding="0px 40px 0px 40px">Napište na <a href="mailto:info@example.cz" style="color:#1D4F7C;font-weight:bold;">info@example.cz</a><br />nebo zavolejte <a href="tel:+420123456789" style="color:#1D4F7C;font-weight:bold;white-space:nowrap;">+420&nbsp;123&nbsp;456&nbsp;789</a></mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- PATIČKA -->
+    <mj-section background-color="#1D4F7C" padding="30px 0px 28px 0px">
+      <mj-column>
+        <mj-image padding="0px 40px 0px 40px" src="obrazky/logo_paticka.png" alt="Název firmy" width="60px" align="center" href="https://www.example.cz" />
+        <mj-text color="#FFFFFF" font-size="13px" line-height="21px" align="center" padding="16px 40px 12px 40px"><strong>Název firmy s.r.o.</strong><br />Ulice 1, 100 00 Město<br />IČ 000 00 000 · DIČ CZ00000000</mj-text>
+        <mj-text color="#FFFFFF" font-size="13px" line-height="21px" align="center" padding="0px 40px 0px 40px"><a href="https://www.example.cz" style="color:#FFFFFF;font-weight:bold;">www.example.cz</a><br /><a href="https://www.facebook.com/" style="color:#FFFFFF;">Facebook</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/" style="color:#FFFFFF;">LinkedIn</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/" style="color:#FFFFFF;">Instagram</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/" style="color:#FFFFFF;">YouTube</a></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#EBECEC" padding="18px 0px 28px 0px">
+      <mj-column>
+        <mj-text font-size="12px" line-height="18px" color="#5B5B5B" align="center" padding="0px 40px 0px 40px">Tento e-mail dostáváte, protože jste zákazníkem nebo odběratelem našich novinek.<br /><a href="*|UNSUB|*" style="color:#5B5B5B;">Odhlásit odběr</a></mj-text>
+      </mj-column>
+    </mj-section>
+
+  </mj-body>
+</mjml>

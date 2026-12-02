@@ -1,0 +1,17 @@
+{
+  "_poznamka": "API klíč sem NIKDY nepatří – je jen v proměnné prostředí ECOMAIL_API_KEY.",
+  "ucet": "",
+  "_ucet": "název účtu = začátek adresy aplikace: https://<ucet>.ecomailapp.cz",
+  "adresa_obrazku": "",
+  "_adresa_obrazku": "veřejná složka správce souborů, např. https://storage.googleapis.com/<kbelik>/ – zjistí se z adresy libovolného obrázku nahraného v Ecomailu",
+  "odesilatel_jmeno": "",
+  "odesilatel_email": "",
+  "odpovedet_na": "",
+  "testovaci_adresy": [],
+  "testovaci_seznam": null,
+  "_testovaci_seznam": "id seznamu kontaktů určeného pro zkoušky (koncepty se zakládají na něm)",
+  "seznamy": {},
+  "_seznamy": "pojmenované seznamy pro ostré kampaně: {\"zákazníci CZ\": 12}; ostrý seznam nastavuje v Ecomailu člověk",
+  "osloveni": "*|IF:VOKATIV|*Dobrý den, *|VOKATIV|*,*|ELSE:|*Dobrý den,*|END:IF|*",
+  "jazyk": "cs"
+}
