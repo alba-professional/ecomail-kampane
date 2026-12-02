@@ -3,6 +3,11 @@
 Příkazy jsou pro Windows (PowerShell). Na macOS/Linuxu piš `python3` místo `python -X utf8`.
 
 ## 1. Nástroje
+Kontrolu i doinstalování dělá `tools/priprava.ps1` (Windows) nebo `tools/priprava.sh` (macOS, Linux) – viz
+SKILL.md → Fáze 0. Bez přepínače jen vypíše stav; s `-Instalovat` / `--instalovat` doplní, co chybí. **Instaluj
+až po souhlasu uživatele.** Tabulka níže říká, co kontrola hlídá a jak to doplnit ručně, když automatická
+instalace nejde (firemní omezení, chybí winget nebo Homebrew).
+
 | Co | Kontrola | Když chybí |
 |---|---|---|
 | Python ≥ 3.10 | `python --version` | python.org nebo `winget install Python.Python.3.12` |
@@ -13,6 +18,10 @@ Příkazy jsou pro Windows (PowerShell). Na macOS/Linuxu piš `python3` místo `
 
 Všechno je zdarma i pro firmy (Python PSF, Pillow MIT-CMU, Node MIT, MJML MIT). Než nainstaluješ cokoli
 dalšího, ověř licenci pro firemní použití a zeptej se uživatele.
+
+Co kontrola **neinstaluje**: prohlížeč (pro náhled stačí Edge, který je ve Windows; pro nahrávání obrázků ten,
+který Claude umí ovládat – viz bod 6), Outlook (volitelný) a API klíč (nastavuje uživatel, bod 2).
+Po instalaci Pythonu nebo Node.js je potřeba Claude zavřít a otevřít, jinak nové programy nenajde.
 
 ## 2. API klíč
 Klíč je v Ecomailu v **Nastavení účtu → Integrace → Pro vývojáře**. Dává plný přístup k účtu.
@@ -30,7 +39,10 @@ Ověření bez vypsání klíče: `node SKILL_DIR/tools/ecomail_push.mjs lists` 
 ```powershell
 python -X utf8 SKILL_DIR\tools\projekt.py novy "C:\cesta\emailing"
 ```
-Zeptej se, kde ji uživatel chce (firemní disk, synchronizovaná složka – ano; složka s jinými projekty – ne).
+**Kde složka bude, určuje uživatel – vždy se zeptej a počkej na odpověď**, nezakládej ji sám do aktuální složky.
+Nabídni konkrétní cesty: Dokumenty (pracuje sám), firemní sdílený disk nebo synchronizovaná složka (pracuje víc
+lidí), ne dovnitř jiného projektu. Umístění si skill zapamatuje (`projekt.py kde`); na jiném počítači nebo po
+přesunu složky ho zapiš znovu: `projekt.py kde <složka>`.
 Cesty drž krátké (Windows má bez dlouhých cest limit 260 znaků).
 
 ## 4. `nastaveni.json`

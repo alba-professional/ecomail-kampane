@@ -39,16 +39,35 @@ Je v ní `tools/` (nástroje), `template/` (šablona složky e-mailingu) a `refe
 - Dnešní datum ber z příkazu (`Get-Date -Format yyyy-MM-dd` / `date +%F`), ne z hlavy.
 
 ## Na začátku každé konverzace
-1. Zjisti složku e-mailingu (soubor `nastaveni.json` + `STAV.md`). Když ji neznáš, zeptej se, kde ji uživatel má
-   nebo kde ji chce mít. Neexistuje → **Fáze 0**.
-2. Přečti `STAV.md` a spusť `python -X utf8 SKILL_DIR/tools/projekt.py kontrola <složka>`
+1. Zjisti složku e-mailingu (soubor `nastaveni.json` + `STAV.md`): `python -X utf8 SKILL_DIR/tools/projekt.py kde`
+   vypíše složku, kterou si skill na tomto počítači pamatuje. Vypíše-li `NEZNAMA`, **zeptej se uživatele**, jestli
+   už složku někde má (pak ji zapiš: `projekt.py kde <složka>`), nebo kde ji chce založit → **Fáze 0**.
+   **Složku nikdy nezakládej bez jeho odpovědi** – ani do aktuální složky, ani „dočasně“. Je to jeho rozhodnutí:
+   bude v ní pracovat dlouho a možná ji sdílí s kolegy.
+2. Když selže některý nástroj hláškou, že chybí program nebo knihovna, spusť kontrolu počítače (Fáze 0, krok 1).
+3. Přečti `STAV.md` a spusť `python -X utf8 SKILL_DIR/tools/projekt.py kontrola <složka>`
    (macOS/Linux: `python3`). Co kontrola vytkne, **ukliď hned** (pravidla v části Pořádek) a řekni to jednou větou.
-3. Shrň uživateli, co je rozpracované, a zeptej se, jestli pokračovat, nebo založit novou kampaň.
+4. Shrň uživateli, co je rozpracované, a zeptej se, jestli pokračovat, nebo založit novou kampaň.
 
 ## Fáze 0 – Příprava (jednou)
 Podrobně `reference/instalace.md`. Ve zkratce:
-1. Nástroje: Python ≥ 3.10 s Pillow, Node ≥ 20, `npm install` v `SKILL_DIR/tools`.
-2. Složka: `python -X utf8 SKILL_DIR/tools/projekt.py novy <složka>`.
+1. **Kontrola počítače** (i později, když nástroj selže nebo po aktualizaci skillu). Windows:
+   `powershell -NoProfile -ExecutionPolicy Bypass -File SKILL_DIR/tools/priprava.ps1`, macOS/Linux:
+   `bash SKILL_DIR/tools/priprava.sh`. Kontrola nic nemění. Řiď se posledním řádkem:
+   - `PRIPRAVA: OK` → pokračuj.
+   - `PRIPRAVA: CHYBI …` → řekni uživateli lidsky, co chybí a k čemu to je, a **zeptej se, jestli to smíš
+     doinstalovat** (je to jeho nebo firemní počítač). Po souhlasu spusť totéž s `-Instalovat` (`--instalovat`):
+     doplní Python, Node.js, Pillow a MJML z oficiálních zdrojů, jen pro přihlášeného uživatele. Nic jiného
+     neinstaluj. Když instalace selže (firemní omezení, chybí winget), řekni to a požádej o pomoc správce IT –
+     neobcházej to.
+   - `PRIPRAVA: RESTART` → nainstalovalo se, ale Claude nové programy uvidí až po zavření a otevření. Požádej
+     o to uživatele a pak kontrolu zopakuj.
+   - `API klíč` v seznamu chybějících nenastavuješ ty: viz krok 3.
+2. Složka: **zeptej se, kde ji uživatel chce mít**, a nabídni 2–3 konkrétní možnosti s celou cestou (např.
+   Dokumenty, firemní sdílený disk, synchronizovaná složka OneDrive/SharePoint) a jednou větou, k čemu se která
+   hodí: sdílené umístění, pokud na kampaních pracuje víc lidí; ne dovnitř jiného projektu. Zopakuj celou cestu
+   a počkej na potvrzení. Teprve pak `python -X utf8 SKILL_DIR/tools/projekt.py novy <složka>` (umístění si
+   skill zapamatuje).
 3. S uživatelem vyplň `nastaveni.json` (účet, odesílatel, testovací adresy; seznamy vypíše
    `node SKILL_DIR/tools/ecomail_push.mjs lists`) a `znacka/ZNACKA.md`; loga ať dá do `znacka/`.
    API klíč si uživatel nastaví sám jako proměnnou prostředí – ukaž mu jak, klíč nechtěj vidět.
@@ -143,7 +162,8 @@ skillu (adresa je v `SKILL_DIR/README.md`). **Sám nic neposílej.**
 ## Nástroje (`SKILL_DIR/tools/`; Python na Windows `python -X utf8`, jinde `python3`; nápověda `--help`)
 | Nástroj | K čemu |
 |---|---|
-| `projekt.py` | složka e-mailingu: `novy`, `kampan`, `kontrola`, `archivuj`, `prehled` |
+| `priprava.ps1`, `priprava.sh` | kontrola počítače a doinstalování chybějících nástrojů (`-Instalovat` / `--instalovat` jen se souhlasem) |
+| `projekt.py` | složka e-mailingu: `kde`, `novy`, `kampan`, `kontrola`, `archivuj`, `prehled` |
 | `build.mjs` | MJML → HTML a JSON pro Ecomail; hlídá pasti Ecomailu; `--image-base`, `--prefix` |
 | `obrazky.py` | obrázky čisté v Outlooku: `dlazdice`, `hero`, `foto`, `logo`, `zastupne` |
 | `nahled.py` | uloží vzhled e-mailu jako PNG (počítač, `--mobil`) |

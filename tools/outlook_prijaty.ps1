@@ -1,4 +1,4 @@
-# Přečte z klasického Outlooku (Windows) nejnovější doručenou zprávu, jejíž předmět obsahuje
+﻿# Přečte z klasického Outlooku (Windows) nejnovější doručenou zprávu, jejíž předmět obsahuje
 # -Predmet, a uloží její HTML. Jen čte: v poště nic nemění, nepřesouvá, neodesílá, nemaže.
 #
 # Použití: powershell -NoProfile -File outlook_prijaty.ps1 -Predmet "TEST" -Cil <slozka kampaně>\prijaty.html

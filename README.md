@@ -12,7 +12,8 @@ Na disku přitom vede uklizenou složku: zadání, podklady, výsledný vzhled a
 ## Co budete potřebovat
 - Claude Code (desktopová aplikace nebo terminál) nebo jiné prostředí Claude, které umí skilly a spouštět příkazy.
 - Účet v Ecomailu a jeho API klíč.
-- Python 3.10+ s knihovnou Pillow, Node.js 20+ (Claude vás instalací provede).
+- Python 3.10+ s knihovnou Pillow a Node.js 20+. Skill při prvním použití zkontroluje, co v počítači je,
+  a s vaším souhlasem chybějící doinstaluje (Windows přes winget, macOS přes Homebrew).
 - Pro nahrávání obrázků prohlížeč ovládaný Claudem (např. rozšíření Claude in Chrome), ve kterém se
   do Ecomailu přihlásíte.
 

@@ -1,7 +1,8 @@
 """Složka e-mailingu na disku: založení, nová kampaň, kontrola pořádku, archivace.
 
 Použití (Windows: python -X utf8, jinde python3):
-  projekt.py novy <slozka>                      založí složku e-mailingu ze šablony skillu
+  projekt.py kde [<slozka>]                     vypíše (nebo zapíše) složku e-mailingu na tomto počítači
+  projekt.py novy <slozka>                      založí složku e-mailingu ze šablony skillu (kde: určí uživatel)
   projekt.py kampan <slozka> "<název kampaně>" [--datum RRRR-MM-DD]
                                                 založí složku kampaně (zadání, podklady, obrázky, záznam)
   projekt.py kontrola <slozka>                  zkontroluje strukturu a vypíše, co je kde špatně
@@ -27,6 +28,23 @@ CAMPAIGN_OK = {"zadani.md", "ZAZNAM.md", "podklady", "obrazky", "nahrat", "email
                "email.ecomail.json", "nahled.png", "nahled_mobil.png", "prijaty.html", "pracovni"}
 STAVY = ["zadání", "návrh", "schváleno", "v Ecomailu", "test odeslán", "odesláno"]
 SECRET = re.compile(r"(?i)(api[_ -]?key|ECOMAIL_API_KEY)\s*[:=]\s*['\"]?[A-Za-z0-9]{24,}")
+
+
+POINTER = Path.home() / ".ecomail-kampane.json"
+
+
+def kde(root: Path | None) -> None:
+    """Umístění složky e-mailingu si skill pamatuje v domovské složce uživatele (jen cesta, nic dalšího)."""
+    if root is not None:
+        if not (root / "nastaveni.json").exists():
+            sys.exit(f"{root} není složka e-mailingu (chybí nastaveni.json).")
+        POINTER.write_text(json.dumps({"slozka": str(root)}, ensure_ascii=False), encoding="utf-8")
+    try:
+        saved = Path(json.loads(POINTER.read_text(encoding="utf-8"))["slozka"])
+    except (OSError, ValueError, KeyError):
+        print("NEZNAMA – zeptej se uživatele, kde složku má nebo kde ji chce založit.")
+        return
+    print(saved if (saved / "nastaveni.json").exists() else f"NEZNAMA – zapamatovaná složka {saved} už neexistuje; zeptej se uživatele.")
 
 
 def slug(text: str) -> str:
@@ -55,6 +73,7 @@ def novy(root: Path) -> None:
         (root / d).mkdir(exist_ok=True)
     stav = root / "STAV.md"
     stav.write_text(stav.read_text(encoding="utf-8").replace("{{VERZE}}", verze()).replace("{{DATUM}}", dt.date.today().isoformat()), encoding="utf-8")
+    kde(root)
     print(f"\nHotovo: {root}\nDál: vyplň nastaveni.json a znacka/ZNACKA.md, uprav sablona/master.mjml do značky (SKILL.md → Fáze 0).")
 
 
@@ -189,6 +208,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     for c in ("novy", "kontrola", "prehled"):
         sub.add_parser(c).add_argument("slozka", type=Path)
+    sub.add_parser("kde").add_argument("slozka", type=Path, nargs="?")
     k = sub.add_parser("kampan")
     k.add_argument("slozka", type=Path)
     k.add_argument("nazev")
@@ -197,6 +217,9 @@ def main() -> None:
     a.add_argument("slozka", type=Path)
     a.add_argument("kampan")
     args = ap.parse_args()
+    if args.cmd == "kde":
+        kde(args.slozka.resolve() if args.slozka else None)
+        return
     root = args.slozka.resolve()
     if args.cmd == "novy":
         novy(root)
