@@ -27,25 +27,43 @@ Chování, které překvapí:
 - Editor šablony: `https://<ucet>.ecomailapp.cz/templates/<id>/editor-new`.
 
 ## Obrázky
-API soubor nahrát neumí. Obrázky musí být na veřejné adrese **dřív**, než vytvoříš šablonu.
+API soubor nahrát neumí. Obrázky musí být na veřejné adrese **dřív**, než pošleš test.
 
-**Správce souborů v prohlížeči** (uživatel je v prohlížeči, který ovládáš, přihlášený do Ecomailu):
-1. Otevři v editoru některou **vlastní zkušební** šablonu (ne cizí kampaň).
-2. Klikni na libovolný obrázek → vpravo „Změnit“ → otevře se Správce souborů → „Přidat soubor“.
-3. Nahraj všechny soubory ze složky `nahrat/` najednou (výběr souborů přes nástroj prohlížeče).
-4. Správce zavři. **„Uložit“ šablony nemačkej** – nahrání platí i bez toho a šablonu bys změnil.
-5. Ověř každou adresu `<adresa_obrazku><předpona><soubor>` požadavkem HEAD (má vrátit 200).
+```
+node SKILL_DIR/tools/ecomail_prohlizec.mjs nahrat <kampaň>/nahrat --ucet <ucet> --sablona <pomocna_sablona> --image-base <adresa_obrazku>
+```
+Nástroj otevře pomocnou šablonu v editoru, klikne na obrázek → „Změnit“ → Správce souborů → „Přidat soubor“,
+vybere všechny soubory ze složky, počká a ověří každou veřejnou adresu. Šablonu neukládá.
+- `VYSLEDEK: OK` → hotovo. `VYSLEDEK: PRIHLASENI` → uživatel se přihlásí v okně, spusť znovu.
+- `VYSLEDEK: CHYBA nenahrálo se: …` → spusť znovu (nahrání velkých souborů trvá déle).
+- `CHYBA nenašlo se tlačítko…` → Ecomail změnil editor. Zapiš do `poznamky_pro_skill.md`, řekni uživateli pravdu
+  a teprve teď nabídni nouzové ruční nahrání: Šablony → otevřít pomocnou šablonu → klik na obrázek → Změnit →
+  Přidat soubor → označit vše ve složce `nahrat` → Otevřít. Neukládat.
 
-Správce je jedna plochá složka pro celý účet a stejný název **přepíše** starší soubor – proto má každá
-kampaň vlastní předponu (`RRRR-MM-DD_nazev_`). Starší obrázky nikdy nepřepisuj: odeslané e-maily na ně odkazují.
+Správce je jedna plochá složka pro celý účet a stejný název **přepíše** starší soubor – proto má každá kampaň
+vlastní předponu (`RRRR-MM-DD_nazev_`). Starší obrázky nikdy nepřepisuj: odeslané e-maily na ně odkazují.
 
-**Vzdálený MCP server Ecomailu** (`https://<ucet>.ecomailapp.cz/mcp`, přihlášení přes OAuth): má-li ho uživatel
-připojený, umí nahrát obrázek z veřejné adresy a zakládat koncepty. Neumí odeslat kampaň. Místní balíček
-`ecomail-mcp` (npx) naopak umí odesílat i mazat kontakty – ten neinstaluj.
+Proč vlastní nástroj a ne běžný prohlížeč agenta: editor (Topol) běží v rámu z jiné domény. Rozšíření Claude
+in Chrome do rámu nevidí a okno systému pro výběr souboru neovládne; starší editor (`/templates/{id}/editor`)
+už neexistuje. Přihlašuj se vždy na adrese účtu `https://<ucet>.ecomailapp.cz/`.
 
-Nejde-li ani jedno, řekni to a nabídni uživateli možnosti (přihlášení v prohlížeči; jiný hosting obrázků jen
-s jeho souhlasem). Neobcházej to nahráním na cizí službu.
+Vzdálený MCP server Ecomailu (`https://<ucet>.ecomailapp.cz/mcp`): má-li ho uživatel připojený, umí nahrát
+obrázek z veřejné adresy a zakládat koncepty. Místní balíček `ecomail-mcp` (npx) umí odesílat kampaně a mazat
+kontakty – ten neinstaluj.
 
+## Tvar šablony pro API a editor
+- `POST /templates` s polem `mjml` **přijme bez chyby i strom, který editor neotevře** (HTTP 200, HTML se
+  sestaví). Soubory JSON stažené z editoru Ecomailu mají kořen `mj-global-style → mj-container`; přes API musí
+  mít kořen `mj-body`. Jinak editor hlásí „Část obsahu byla odstraněna“ a po uložení by obsah zmizel.
+- Hotové šablony proto vždy přes `prevod.mjs`, nové přes `build.mjs`.
+- `GET /templates/{id}` vrací jen HTML, ne strukturu. Jestli šablona jde upravovat, ukáže jen editor:
+  `ecomail_prohlizec.mjs overit <id> --ucet <ucet>` po **každém** vytvoření šablony.
+
+## Seznamy a nastavení účtu
+`ecomail_push.mjs lists` ukáže u každého seznamu odesílatele. Nástroje skillu seznamy **záměrně neumí měnit**.
+Starý název firmy, stará adresa odesílatele nebo adresa pro odpovědi jsou věc k nahlášení uživateli (kde to je
+a co doporučuješ), ne k tiché opravě: změna se týká všech budoucích kampaní, automatizací a potvrzovacích
+e-mailů, a nové adresy musí existovat a mít ověřenou doménu.
 ## Merge tagy
 Zápis `*|NAZEV|*`. Nejčastější: `*|VOKATIV|*` (oslovení křestním jménem), `*|VOKATIV_S|*` (příjmením),
 `*|NAME|*`, `*|SURNAME|*`, `*|EMAIL|*`, `*|UNSUB|*` (odhlášení – povinné), `*|WEBVERSION|*`.

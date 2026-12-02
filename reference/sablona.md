@@ -49,6 +49,21 @@ z testů v klasickém Outlooku (kreslí e-maily jádrem Wordu a chyby v šířk�
 Bloky skládej podle zadání: krátké oznámení = úvod + článek + kontakt + patička. Lichý počet produktů:
 poslední řádek udělej jedním sloupcem jako „hlavní téma“, ne prázdnou polovinou.
 
+## Převod hotové šablony (`prevod.mjs`)
+Když uživatel má e-mail hotový (JSON z editoru Ecomailu, tělo pro API, MJML), nepřepisuj ho do vzoru skillu.
+```
+node SKILL_DIR/tools/prevod.mjs <podklady/sablona.json> --vystup <kampaň>/email.ecomail.json --obrazky <složka obrázků> [--image-base <url/> --prefix <předpona_>]
+```
+- Kořen převede na `mj-body`, odsazení zapíše čtyřmi hodnotami, boční odsazení sekcí a sloupců přesune na prvky
+  (obrázky, které by se pak nevešly, zmenší a vypíše). Prvek bez zadaného odsazení dostane `10px 25px`, tedy to,
+  co mu Ecomail dával dosud – vzhled se nemění.
+- `--ponechat-odsazeni` nic nepřesouvá: použij, když uživatel trvá na vzhledu přesně podle originálu, a řekni mu,
+  že v Outlooku mohou být bloky různě široké.
+- Vedle výstupu vznikne `email.nahled.html` – z něj ulož `nahled.png` a porovnej s originálem.
+- Výpis čti celý. `POZOR` u obrázků bez popisu, PNG fotek, odkazů přes http a chybějícího odhlášení řeš
+  s uživatelem; nejsou důvodem šablonu předělat.
+- Potom vždy: `template` → `overit` v editoru → `get` + `check_received.py`.
+
 ## Postup úpravy
 1. Uprav `email.mjml` (kopíruj celé bloky `mj-section`, ne jednotlivé řádky).
 2. `node SKILL_DIR/tools/build.mjs <kampaň>/email.mjml` → 0 chyb, žádné `POZOR:`.

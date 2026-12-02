@@ -16,6 +16,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { normalizeTree } from './ecomail_tree.mjs';
 
 const require = createRequire(import.meta.url);
 const mjmlModule = require('mjml');
@@ -80,7 +81,6 @@ const allowed = (tag) => {
   const C = coreModule.components[tag];
   return C?.allowedAttributes ? new Set(Object.keys(C.allowedAttributes)) : null;
 };
-const notes = new Set();
 const clean = (node) => {
   const own = { ...(node.attributes ?? {}) };
   const classNames = (own['mj-class'] ?? '').split(' ').filter(Boolean);
@@ -91,36 +91,14 @@ const clean = (node) => {
   Object.assign(inherit, defaults.tags[node.tagName]);
   for (const c of classNames) Object.assign(inherit, defaults.classes[c]);
   const out = { tagName: node.tagName, attributes: { ...inherit, ...own } };
-  // Ecomail čte padding="0" jako "nezadáno" a doplní vlastních 10px 25px (v Outlooku pak mají
-  // bloky různou šířku). Vždy čtyři hodnoty v px.
-  for (const k of ['padding', 'inner-padding']) {
-    const v = out.attributes[k];
-    if (v === undefined) continue;
-    const p = String(v).trim().split(/\s+/).map((x) => (x === '0' ? '0px' : x));
-    const [t, r = t, b = t, l = r] = p;
-    out.attributes[k] = `${t} ${r} ${b} ${l}`;
-  }
-  if (['mj-image', 'mj-text', 'mj-button', 'mj-divider'].includes(node.tagName) && out.attributes.padding === undefined) {
-    out.attributes.padding = '0px 0px 0px 0px';
-  }
-  // Ecomail při výpočtu šířky sloupců ignoruje boční odsazení sekce a odsazení sloupce.
-  const pad = (out.attributes.padding ?? '0px 0px 0px 0px').split(' ');
-  if (node.tagName === 'mj-section' && (parseInt(pad[1]) || parseInt(pad[3]))) {
-    notes.add('mj-section má boční odsazení – Ecomail ho ignoruje při výpočtu sloupců, Outlook blok roztáhne. Dej ho na prvky uvnitř.');
-  }
-  if (node.tagName === 'mj-column' && pad.some((x) => parseInt(x))) {
-    notes.add('mj-column má odsazení – Ecomail ho zahodí. Dej ho na prvky uvnitř.');
-  }
-  if (out.attributes['text-transform']) notes.add('text-transform se v editoru Ecomailu ztrácí – piš text rovnou velkými písmeny.');
-  if (node.tagName === 'mj-image' && /\.(png)$/i.test(out.attributes.src ?? '') && !/logo/i.test(out.attributes.src)) {
-    notes.add(`obrázek ${path.basename(out.attributes.src)} je PNG – fotky ukládej jako JPG bez průhlednosti (tools/obrazky.py).`);
-  }
   if (node.children?.length) out.children = node.children.map(clean);
   else if (node.content !== undefined) out.content = node.content.trim();
   return out;
 };
 const title = head?.children.find((n) => n.tagName === 'mj-title')?.content?.trim() ?? name;
-const ecomail = { name: title, mjml: clean(body) };
+// odsazení čtyřmi hodnotami, kontrola pastí Ecomailu (ecomail_tree.mjs)
+const { tree: normalized, notes } = normalizeTree(clean(body), { fixGutters: false, defaultPad: '0' });
+const ecomail = { name: title, mjml: normalized };
 writeFileSync(path.join(dir, `${name}.ecomail.json`), JSON.stringify(ecomail, null, 2), 'utf8');
 
 // 3. Zpětná kontrola: samotný strom JSON se musí sestavit také

@@ -25,7 +25,7 @@ TEMPLATE = SKILL / "template"
 ROOT_OK = {"STAV.md", "PREHLED.md", "nastaveni.json", "poznamky_pro_skill.md", "znacka", "sablona", "kampane",
            "archiv", "_k_vyrazeni", ".git", ".gitignore", ".claude", "AGENTS.md", "CLAUDE.md"}
 CAMPAIGN_OK = {"zadani.md", "ZAZNAM.md", "podklady", "obrazky", "nahrat", "email.mjml", "email.html",
-               "email.ecomail.json", "nahled.png", "nahled_mobil.png", "prijaty.html", "pracovni"}
+               "email.ecomail.json", "email.nahled.html", "nahled.png", "nahled_mobil.png", "prijaty.html", "pracovni"}
 STAVY = ["zadání", "návrh", "schváleno", "v Ecomailu", "test odeslán", "odesláno"]
 SECRET = re.compile(r"(?i)(api[_ -]?key|ECOMAIL_API_KEY)\s*[:=]\s*['\"]?[A-Za-z0-9]{24,}")
 
@@ -106,7 +106,10 @@ def kampan(root: Path, nazev: str, datum: str | None) -> None:
             text = text.replace(a, b)
         (folder / dst).write_text(text, encoding="utf-8")
     master = root / "sablona" / "master.mjml"
-    shutil.copy2(master, folder / "email.mjml")
+    if master.exists():
+        shutil.copy2(master, folder / "email.mjml")
+    elif (root / "sablona" / "master.ecomail.json").exists():   # firma převzala vlastní hotovou šablonu
+        shutil.copy2(root / "sablona" / "master.ecomail.json", folder / "email.ecomail.json")
     for img in (root / "sablona" / "obrazky").glob("*"):   # loga + zástupné obrázky, ať jde náhled hned
         shutil.copy2(img, folder / "obrazky" / img.name)
     print(f"Založeno: {folder}\nPředpona obrázků v Ecomailu: {name}_\nDál: vyplň s uživatelem zadani.md (SKILL.md → Fáze 1).")
@@ -132,7 +135,9 @@ def kontrola(root: Path) -> int:
             continue
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}_[a-z0-9_]+", item.name):
             problems.append(f"kampane/{item.name}: název má být RRRR-MM-DD_nazev_bez_diakritiky")
-        for need in ("zadani.md", "ZAZNAM.md", "email.mjml"):
+        if not (item / "email.mjml").exists() and not (item / "email.ecomail.json").exists():
+            problems.append(f"kampane/{item.name}: chybí zdroj e-mailu (email.mjml, nebo email.ecomail.json u převzaté šablony)")
+        for need in ("zadani.md", "ZAZNAM.md"):
             if not (item / need).exists():
                 problems.append(f"kampane/{item.name}: chybí {need}")
         for f in item.iterdir():

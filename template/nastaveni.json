@@ -8,6 +8,8 @@
   "odesilatel_email": "",
   "odpovedet_na": "",
   "testovaci_adresy": [],
+  "pomocna_sablona": null,
+  "_pomocna_sablona": "id šablony založené z tools/pomocna_sablona.json – přes ni se otevírá správce souborů při nahrávání obrázků",
   "testovaci_seznam": null,
   "_testovaci_seznam": "id seznamu kontaktů určeného pro zkoušky (koncepty se zakládají na něm)",
   "seznamy": {},

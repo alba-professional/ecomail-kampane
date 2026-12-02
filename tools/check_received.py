@@ -24,7 +24,8 @@ def context(pos: int) -> str:
 
 
 print("== výchozí odsazení Ecomailu 10px 25px (má být 0) ==")
-hits = [m.start() for m in re.finditer(r"padding:\s*10px 25px", h)]
+# buňka prvku (word-wrap…) s dvouhodnotovým odsazením = doplnil Ecomail; vnitřek tlačítka se nepočítá
+hits = [m.start() for m in re.finditer(r"word-wrap:\s*break-word;[^\"]{0,80}?padding:\s*10px 25px\s*[;\"']", h)]
 for p in hits:
     print("  ", context(p))
 print(f"   celkem: {len(hits)}")

@@ -28,10 +28,11 @@ nodeok() { command -v node >/dev/null 2>&1 && [ "$(node -p 'process.versions.nod
 nodeok || brew_install node
 if nodeok; then row OK Node.js "$(node --version)"; else row CHYBI Node.js "potřeba 20+ (nodejs.org, brew install node)"; MISSING+=("Node.js"); fi
 
-if [ ! -f "$TOOLS/node_modules/mjml/package.json" ] && [ "$INSTALL" = 1 ] && nodeok; then
+if { [ ! -f "$TOOLS/node_modules/mjml/package.json" ] || [ ! -f "$TOOLS/node_modules/playwright-core/package.json" ]; } && [ "$INSTALL" = 1 ] && nodeok; then
   (cd "$TOOLS" && npm install --no-audit --no-fund --loglevel=error >/dev/null 2>&1)
 fi
 if [ -f "$TOOLS/node_modules/mjml/package.json" ]; then row OK MJML "ve složce skillu"; else row CHYBI MJML "npm install ve složce tools"; MISSING+=("MJML"); fi
+if [ -f "$TOOLS/node_modules/playwright-core/package.json" ]; then row OK "Ovládání prohlížeče" "playwright-core ve složce skillu"; else row CHYBI "Ovládání prohlížeče" "npm install ve složce tools"; MISSING+=("Ovládání prohlížeče"); fi
 
 B=""
 for c in "/Applications/Google Chrome.app" "/Applications/Microsoft Edge.app"; do [ -d "$c" ] && B="$c"; done
@@ -41,5 +42,5 @@ if [ -n "$B" ]; then row OK "Prohlížeč pro náhled" "$(basename "$B")"; else 
 if [ -n "${ECOMAIL_API_KEY:-}" ]; then row OK "API klíč Ecomailu" "proměnná ECOMAIL_API_KEY je nastavena"; else row CHYBI "API klíč Ecomailu" "nastaví uživatel sám (reference/instalace.md)"; MISSING+=("API klíč"); fi
 
 echo "------------------------------------------------------------"
-echo "Prohlížeč pro nahrávání obrázků do Ecomailu se neinstaluje: použije se ten, který Claude umí ovládat."
+echo "Nahrávání obrázků používá Chrome nebo Edge, který v počítači je (nic se nestahuje)."
 if [ "${#MISSING[@]}" -gt 0 ]; then IFS=,; echo "PRIPRAVA: CHYBI ${MISSING[*]}"; else echo "PRIPRAVA: OK"; fi

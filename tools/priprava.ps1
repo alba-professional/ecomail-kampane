@@ -4,8 +4,9 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File priprava.ps1 -Instalovat   doinstaluje chybějící
 #
 # Co instaluje (-Instalovat), vždy jen pro přihlášeného uživatele, bez práv správce:
-#   Python 3.12 a Node.js LTS přes winget (oficiální balíčky), Pillow přes pip, MJML přes npm
-#   do složky tools/ tohoto skillu. Nic jiného. Prohlížeč, Outlook ani API klíč neinstaluje a nenastavuje.
+#   Python 3.12 a Node.js LTS přes winget (oficiální balíčky), Pillow přes pip, MJML a playwright-core
+#   přes npm do složky tools/ tohoto skillu. Nic jiného. Prohlížeč nestahuje (používá Edge nebo Chrome,
+#   který v počítači je), Outlook ani API klíč neinstaluje a nenastavuje.
 # Poslední řádek výpisu: PRIPRAVA: OK / PRIPRAVA: CHYBI <co> / PRIPRAVA: RESTART (zavřít a otevřít Claude).
 param([switch]$Instalovat)
 $ErrorActionPreference = 'Continue'
@@ -96,19 +97,30 @@ if (-not $mjml -and $Instalovat -and $node -ge 20) {
 }
 if ($mjml) { Write-Row 'OK' 'MJML' 've složce skillu' } else { Write-Row 'CHYBI' 'MJML' 'npm install ve složce tools'; $chybi.Add('MJML') }
 
+# 4b. Knihovna pro ovládání prohlížeče (nahrávání obrázků do Ecomailu); prohlížeč sama nestahuje
+$pw = Test-Path (Join-Path $tools 'node_modules\playwright-core\package.json')
+if (-not $pw -and $Instalovat -and $node -ge 20) {
+  Write-Output 'Instaluji knihovnu pro ovládání prohlížeče ...'
+  Push-Location $tools
+  npm install --no-audit --no-fund --loglevel=error | Out-Null
+  Pop-Location
+  $pw = Test-Path (Join-Path $tools 'node_modules\playwright-core\package.json')
+}
+if ($pw) { Write-Row 'OK' 'Ovládání prohlížeče' 'playwright-core ve složce skillu' } else { Write-Row 'CHYBI' 'Ovládání prohlížeče' 'npm install ve složce tools'; $chybi.Add('Ovládání prohlížeče') }
+
 # 5. Prohlížeč pro náhled (neinstaluje se)
 $browser = @(
   "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
   "$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe"
 ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
-if ($browser) { Write-Row 'OK' 'Prohlížeč pro náhled' (Split-Path $browser -Leaf) }
-else { Write-Row 'POZOR' 'Prohlížeč pro náhled' 'Edge ani Chrome nenalezen – náhled se uloží snímkem z jiného prohlížeče' }
+if ($browser) { Write-Row 'OK' 'Prohlížeč' ((Split-Path $browser -Leaf) + ' – náhledy a nahrávání obrázků') }
+else { Write-Row 'CHYBI' 'Prohlížeč' 'Edge ani Chrome nenalezen – potřeba pro nahrávání obrázků (Edge je součást Windows)'; $chybi.Add('Prohlížeč') }
 
 # 6. API klíč (jen zda je nastaven; hodnota se nečte ani nevypisuje)
 $key = [Environment]::GetEnvironmentVariable('ECOMAIL_API_KEY', 'User')
 if (-not $key) { $key = $env:ECOMAIL_API_KEY }
 if ($key) { Write-Row 'OK' 'API klíč Ecomailu' 'proměnná ECOMAIL_API_KEY je nastavena' }
-else { Write-Row 'CHYBI' 'API klíč Ecomailu' 'nastaví uživatel sám (reference/instalace.md)'; $chybi.Add('API klíč') }
+else { Write-Row 'CHYBI' 'API klíč Ecomailu' 'uživatel ho vloží přes tools\nastav_klic.ps1 (SKILL.md, API klíč)'; $chybi.Add('API klíč') }
 $key = $null
 
 # 7. Klasický Outlook (volitelné)
@@ -117,7 +129,6 @@ if ($outlook) { Write-Row 'OK' 'Outlook (volitelné)' 'doručený test půjde p�
 else { Write-Row 'NENI' 'Outlook (volitelné)' 'doručený test zkontroluje uživatel snímkem obrazovky' }
 
 Write-Output ("-" * 60)
-Write-Output 'Prohlížeč pro nahrávání obrázků do Ecomailu se neinstaluje: použije se ten, který Claude umí ovládat.'
 if ($restart) { Write-Output 'PRIPRAVA: RESTART' }
 elseif ($chybi.Count) { Write-Output ('PRIPRAVA: CHYBI ' + ($chybi -join ', ')) }
 else { Write-Output 'PRIPRAVA: OK' }

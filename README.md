@@ -3,7 +3,10 @@
 Skill pro [Claude](https://claude.com/claude-code): provede vás přípravou e-mailové kampaně nebo newsletteru
 v [Ecomailu](https://ecomail.cz) – od zadání po koncept připravený k odeslání.
 
-Claude se ptá na zadání, napíše texty, připraví vzhled ve vaší značce a obrázky, vytvoří v Ecomailu šablonu
+Máte už šablony hotové (soubory JSON z editoru Ecomailu)? Skill je zkontroluje, převede do tvaru, který Ecomail
+přes API přijme a editor otevře, a dostane je do Ecomailu.
+
+Při novém e-mailu se Claude ptá na zadání, napíše texty, připraví vzhled ve vaší značce a obrázky, vytvoří v Ecomailu šablonu
 (upravitelnou v drag & drop editoru) a koncept kampaně, pošle vám testovací e-mail a zkontroluje ho.
 Na disku přitom vede uklizenou složku: zadání, podklady, výsledný vzhled a záznam každé kampaně.
 
@@ -11,11 +14,11 @@ Na disku přitom vede uklizenou složku: zadání, podklady, výsledný vzhled a
 
 ## Co budete potřebovat
 - Claude Code (desktopová aplikace nebo terminál) nebo jiné prostředí Claude, které umí skilly a spouštět příkazy.
-- Účet v Ecomailu a jeho API klíč.
+- Účet v Ecomailu a jeho API klíč. Klíč jen vložíte do připraveného okna; nikam jinam se nezapisuje.
 - Python 3.10+ s knihovnou Pillow a Node.js 20+. Skill při prvním použití zkontroluje, co v počítači je,
   a s vaším souhlasem chybějící doinstaluje (Windows přes winget, macOS přes Homebrew).
-- Pro nahrávání obrázků prohlížeč ovládaný Claudem (např. rozšíření Claude in Chrome), ve kterém se
-  do Ecomailu přihlásíte.
+- Edge nebo Chrome (Edge je součást Windows). Skill v něm ve vlastním odděleném profilu nahrává obrázky
+  do Ecomailu; jednou se v jeho okně do Ecomailu přihlásíte. Žádný další prohlížeč se nestahuje.
 
 ## Instalace
 1. Stáhněte tento repozitář: **Code → Download ZIP** (nebo `git clone`).
